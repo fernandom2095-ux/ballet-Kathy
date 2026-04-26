@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Arte del Ballet y la Danza</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    body{font-family:"Segoe UI",Arial,sans-serif;background:#fff8fb;color:#2d2630;line-height:1.7}
+    header{min-height:100vh;background:linear-gradient(rgba(45,20,35,.55),rgba(45,20,35,.60)),url("https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1600&q=80");background-size:cover;background-position:center;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+    .hero-content{max-width:900px;padding:45px;border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    header h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,78px);margin-bottom:18px}
+    header p{font-size:clamp(18px,2.2vw,24px);max-width:760px;margin:0 auto 28px}
+    .btn{display:inline-block;background:#f5c7d8;color:#4a1738;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:700;transition:.3s}
+    .btn:hover{background:white;transform:translateY(-3px)}
+    nav{position:sticky;top:0;z-index:20;background:rgba(74,23,56,.97);padding:14px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+    nav a{color:white;text-decoration:none;margin:0 10px;font-weight:700;font-size:14px}
+    nav a:hover{color:#f5c7d8}
+    section{max-width:1150px;margin:auto;padding:70px 22px}
+    .section-title{text-align:center;margin-bottom:35px}
+    .section-title span{display:inline-block;text-transform:uppercase;color:#b9852e;letter-spacing:3px;font-size:14px;font-weight:800;margin-bottom:8px}
+    h2{color:#4a1738;font-family:Georgia,"Times New Roman",serif;font-size:clamp(31px,5vw,48px);line-height:1.2}
+    h3{color:#7b2f63;margin-bottom:10px;font-size:22px}
+    .intro{max-width:900px;margin:auto;text-align:center;font-size:18px}
+    .highlight{margin-top:28px;background:#fff0f6;border-left:6px solid #c9953e;padding:25px;border-radius:18px;box-shadow:0 12px 30px rgba(74,23,56,.08)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{background:white;padding:26px;border-radius:24px;border:1px solid #f2d6e2;box-shadow:0 13px 32px rgba(74,23,56,.11);transition:.3s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(74,23,56,.16)}
+    .card img{width:100%;height:210px;object-fit:cover;border-radius:18px;margin-bottom:16px}
+    .two-column{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .two-column img{width:100%;border-radius:28px;box-shadow:0 18px 42px rgba(74,23,56,.18)}
+    .text-box{background:white;padding:32px;border-radius:26px;border:1px solid #f2d6e2;box-shadow:0 13px 32px rgba(74,23,56,.11)}
+    .text-box p{margin-bottom:15px;font-size:17px}
+    .dark-section{max-width:none;background:#4a1738;color:white;padding:75px 22px}
+    .dark-inner{max-width:1150px;margin:auto}
+    .dark-section h2,.dark-section h3{color:white}
+    .dark-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:35px}
+    .dark-card{background:rgba(255,255,255,.10);padding:25px;border-radius:22px;border:1px solid rgba(255,255,255,.18)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .photo-card{position:relative;overflow:hidden;min-height:340px;border-radius:26px;box-shadow:0 15px 35px rgba(74,23,56,.18);background:white}
+    .photo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+    .photo-card:hover img{transform:scale(1.07)}
+    .photo-label{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;font-weight:800;font-size:18px}
+    .student-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;background:white;border-radius:30px;overflow:hidden;box-shadow:0 18px 42px rgba(74,23,56,.15);border:1px solid #f2d6e2}
+    .student-card img{width:100%;height:100%;min-height:430px;object-fit:cover}
+    .student-info{padding:35px;align-self:center}
+    .student-info p{margin-bottom:15px;font-size:17px}
+    .contact-card{max-width:760px;margin:auto;text-align:center;background:white;padding:40px;border-radius:30px;border:1px solid #f2d6e2;box-shadow:0 15px 35px rgba(74,23,56,.12)}
+    .contact-card p{font-size:18px;margin-bottom:12px}
+    .contact-links a{display:inline-block;margin:10px 8px 0;background:#7b2f63;color:white;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700}
+    .contact-links a:hover{background:#4a1738}
+    footer{background:#2d1023;color:white;text-align:center;padding:34px 20px}
+    .top-button{position:fixed;right:18px;bottom:18px;background:#7b2f63;color:white;border:none;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.2);display:none}
+    .top-button.show{display:block}
+    @media(max-width:950px){.grid,.grid-4,.dark-grid,.gallery,.two-column,.student-card{grid-template-columns:1fr}.photo-card{min-height:380px}.student-card img{min-height:360px}nav a{display:inline-block;margin:6px 8px}}
+  </style>
+</head>
+<body>
+  <header id="inicio">
+    <div class="hero-content">
+      <h1>El Arte del Ballet y la Danza</h1>
+      <p>Una página educativa sobre el origen, la importancia, las figuras representativas y la diversidad de la danza como expresión cultural y artística.</p>
+      <a class="btn" href="#historia">Comenzar recorrido</a>
+    </div>
+  </header>
+  <nav>
+    <a href="#inicio">Inicio</a><a href="#historia">Historia</a><a href="#importancia">Importancia</a><a href="#figuras">Figuras</a><a href="#panama">Panamá</a><a href="#tipos">Danzas</a><a href="#vestuario">Vestuario</a><a href="#pasos">Pasos</a><a href="#estudiante">Estudiante</a><a href="#contacto">Contacto</a>
+  </nav>
+  <section id="historia">
+    <div class="section-title"><span>Origen y evolución</span><h2>Historia del ballet</h2></div>
+    <p class="intro">El ballet nació durante el Renacimiento europeo como una manifestación artística vinculada a las cortes italianas y francesas. Con el tiempo, dejó de ser solo un entretenimiento cortesano para convertirse en una disciplina escénica profesional basada en técnica, música, narrativa, expresión corporal y composición visual.</p>
+    <div class="grid">
+      <div class="card"><h3>Italia</h3><p>Durante el Renacimiento, las cortes italianas impulsaron espectáculos que combinaban música, danza, teatro y vestuario.</p></div>
+      <div class="card"><h3>Francia</h3><p>Francia fue fundamental para la formalización del ballet y del vocabulario técnico que todavía se utiliza.</p></div>
+      <div class="card"><h3>Rusia</h3><p>Rusia desarrolló una tradición escénica de alto nivel, con grandes compañías, coreógrafos y obras clásicas.</p></div>
+    </div>
+    <div class="highlight"><p><strong>Importancia histórica:</strong> el ballet es una de las formas de danza académica más influyentes del mundo. Su técnica ha servido como base para otros estilos.</p></div>
+  </section>
+  <section id="importancia">
+    <div class="section-title"><span>Valor artístico</span><h2>Importancia del ballet</h2></div>
+    <div class="two-column"><div class="text-box"><p>El ballet desarrolla disciplina, equilibrio, coordinación, fuerza, flexibilidad y control del cuerpo.</p><p>Además de su valor físico, permite expresar emociones, representar historias y crear belleza visual a través del movimiento.</p><p>También influye en otras danzas mediante la postura, alineación, extensión y control corporal.</p></div><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80" alt="Danza escénica"></div>
+  </section>
+  <section id="figuras">
+    <div class="section-title"><span>Referentes mundiales</span><h2>Figuras icónicas del ballet</h2></div>
+    <div class="grid">
+      <div class="card"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80" alt="Ballet"><h3>Anna Pavlova</h3><p>Bailarina rusa reconocida por su delicadeza, expresividad y aporte a la popularización internacional del ballet clásico.</p></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1519925610903-381054cc2a1c?auto=format&fit=crop&w=900&q=80" alt="Danza"><h3>Rudolf Nureyev</h3><p>Considerado uno de los grandes bailarines del siglo XX. Destacó por su fuerza escénica, técnica y presencia interpretativa.</p></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=900&q=80" alt="Danza"><h3>Misty Copeland</h3><p>Bailarina estadounidense destacada por su trayectoria profesional y por abrir espacios de representación dentro del ballet contemporáneo.</p></div>
+    </div>
+  </section>
+  <section class="dark-section" id="panama"><div class="dark-inner"><div class="section-title"><span>Danza y cultura</span><h2>El ballet y la danza en Panamá</h2></div><p class="intro">En Panamá, la danza forma parte de la vida cultural, educativa y artística. Existen espacios de formación donde niños, jóvenes y adultos desarrollan expresión corporal, técnica, disciplina y sensibilidad artística. Además del ballet, el país posee una fuerte tradición de danzas folclóricas que representan identidad, historia y diversidad cultural.</p><div class="dark-grid"><div class="dark-card"><h3>Formación</h3><p>Academias y centros culturales contribuyen al aprendizaje de la danza.</p></div><div class="dark-card"><h3>Escenarios</h3><p>Presentaciones escolares y culturales muestran el talento estudiantil.</p></div><div class="dark-card"><h3>Identidad</h3><p>La danza panameña refleja tradición, música y vestuario nacional.</p></div><div class="dark-card"><h3>Proyección</h3><p>La danza fortalece la apreciación artística en la sociedad.</p></div></div></div></section>
+  <section id="tipos">
+    <div class="section-title"><span>Diversidad artística</span><h2>Otros tipos de danza</h2></div>
+    <div class="grid grid-4"><div class="card"><h3>Danza contemporánea</h3><p>Combina técnica, libertad expresiva e improvisación.</p></div><div class="card"><h3>Danza moderna</h3><p>Permite mayor libertad corporal e interpretativa.</p></div><div class="card"><h3>Danza folclórica</h3><p>Representa tradiciones, música y vestuarios de una región.</p></div><div class="card"><h3>Danza urbana</h3><p>Incluye hip hop, break dance y dancehall.</p></div></div>
+  </section>
+  <section id="vestuario">
+    <div class="section-title"><span>Elementos visuales</span><h2>Vestuario y elementos del ballet</h2></div>
+    <div class="grid">
+      <div class="card"><img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=900&q=80" alt="Tutú"><h3>Tutú</h3><p>Es una pieza característica del ballet clásico. Permite observar la línea corporal y aporta elegancia escénica.</p></div>
+      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Ballet_shoes.jpg/640px-Ballet_shoes.jpg" alt="Zapatillas de ballet"><h3>Zapatillas de punta</h3><p>Son utilizadas por bailarinas entrenadas para ejecutar movimientos sobre la punta de los pies con control y técnica.</p></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=900&q=80" alt="Vestuario escénico"><h3>Vestuario escénico</h3><p>Ayuda a representar personajes, épocas, emociones y atmósferas dentro de una obra coreográfica.</p></div>
+    </div>
+  </section>
+  <section id="pasos">
+    <div class="section-title"><span>Técnica básica</span><h2>Pasos emblemáticos del ballet</h2></div>
+    <div class="grid grid-4"><div class="card"><h3>Plié</h3><p>Flexión de las rodillas manteniendo la postura correcta.</p></div><div class="card"><h3>Pirouette</h3><p>Giro realizado sobre una pierna.</p></div><div class="card"><h3>Arabesque</h3><p>Una pierna se extiende hacia atrás con elegancia.</p></div><div class="card"><h3>Grand Jeté</h3><p>Salto amplio en el que el bailarín parece suspenderse.</p></div></div>
+  </section>
+  <section id="estudiante">
+    <div class="section-title"><span>Autora del trabajo</span><h2>Sobre la estudiante</h2></div>
+    <div class="student-card"><img src="foto1.jpg" alt="Katherine Rodríguez"><div class="student-info"><h3>Katherine Rodríguez</h3><p>Estudiante interesada en el arte, la expresión corporal y la importancia cultural de la danza. Este trabajo presenta una mirada educativa sobre el ballet y otros estilos de danza, destacando su historia, técnica, valor artístico y presencia cultural.</p><p>La sección de la estudiante permite identificar la autoría del proyecto y relacionar el contenido académico con el interés personal por el tema de la danza.</p></div></div>
+  </section>
+  <section id="galeria">
+    <div class="section-title"><span>Galería visual</span><h2>Imágenes de ballet y danza</h2></div>
+    <div class="gallery"><div class="photo-card"><img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1000&q=80" alt="Ballet"><div class="photo-label">Ballet clásico</div></div><div class="photo-card"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80" alt="Danza"><div class="photo-label">Expresión artística</div></div><div class="photo-card"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="Escenario"><div class="photo-label">Escenario y movimiento</div></div></div>
+  </section>
+  <section id="contacto">
+    <div class="section-title"><span>Información</span><h2>Contacto</h2></div>
+    <div class="contact-card"><h3>Katherine Rodríguez</h3><p><strong>Instagram:</strong> @katzzinpanama</p><p><strong>Teléfono:</strong> +507 6081-7903</p><div class="contact-links"><a href="https://www.instagram.com/katzzinpanama" target="_blank">Ver Instagram</a><a href="tel:+50760817903">Llamar</a></div></div>
+  </section>
+  <footer><p><strong>El Arte del Ballet y la Danza</strong></p><p>Trabajo académico desarrollado por Katherine Rodríguez.</p></footer>
+  <button class="top-button" id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'});">↑</button>
+  <script>
+    const topButton=document.getElementById("topButton");
+    window.addEventListener("scroll",function(){window.scrollY>500?topButton.classList.add("show"):topButton.classList.remove("show")});
+  </script>
+</body>
+</html>
